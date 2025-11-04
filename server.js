@@ -27,7 +27,7 @@ app.get('/', (req, res) => {
 // 分析朋友圈的API端点
 app.post('/api/analyze', async (req, res) => {
     try {
-        const { imageCount, userPrompt } = req.body;
+        const { imageCount, userPrompt, images } = req.body;
         
         // 验证请求
         if (!imageCount || imageCount < 5) {
@@ -68,7 +68,7 @@ app.post('/api/analyze', async (req, res) => {
 注意事项
 [重要提醒]
 
-用户上传了 ${images.length} 张朋友圈截图。`;
+用户上传了 ${images && images.length > 0 ? images.length : imageCount} 张朋友圈截图。`;
         
         const userMessage = userPrompt || analysisPrompt;
         
@@ -288,3 +288,6 @@ process.on('SIGINT', () => {
     console.log('收到SIGINT信号，正在关闭服务器...');
     process.exit(0);
 });
+
+// 导出Express应用供Vercel使用
+module.exports = app;
