@@ -1,0 +1,43 @@
+{
+  "name": "moments-analyzer",
+  "version": "1.0.0",
+  "description": "朋友圈分析助手 - 基于豆包大模型的AI恋爱指导工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "install-deps": "npm install",
+    "setup": "npm install && echo 请配置.env文件中的ARK_API_KEY"
+  },
+  "keywords": [
+    "ai",
+    "moments",
+    "analysis",
+    "dating",
+    "doubao",
+    "relationship"
+  ],
+  "author": "AI Assistant",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/moments-analyzer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/moments-analyzer/issues"
+  },
+  "homepage": "https://github.com/your-username/moments-analyzer#readme"
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朋友圈分析助手 - 恋爱指导专家</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-heart"></i> 朋友圈分析助手</h1>
+                <p class="subtitle">AI智能分析，助你收获爱情</p>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 介绍区域 -->
+            <section class="intro-section" id="intro">
+                <div class="intro-card">
+                    <h2><i class="fas fa-magic"></i> 如何使用</h2>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>上传截图</h3>
+                                <p>上传5张以上心仪对象的朋友圈截图</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>AI分析</h3>
+                                <p>豆包大模型深度分析性格特征和兴趣爱好</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>获得建议</h3>
+                                <p>获取个性化的聊天技巧和约会建议</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="start-btn" onclick="showUploadSection()">开始分析 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 上传区域 -->
+            <section class="upload-section" id="upload" style="display: none;">
+                <div class="upload-card">
+                    <h2><i class="fas fa-cloud-upload-alt"></i> 上传朋友圈截图</h2>
+                    <p class="upload-tip">请上传5张以上的朋友圈截图，支持JPG、PNG格式</p>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-placeholder">
+                            <i class="fas fa-images"></i>
+                            <p>点击或拖拽图片到这里</p>
+                            <p class="file-info">支持多张图片同时上传</p>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="image-preview" id="imagePreview"></div>
+                    
+                    <div class="upload-controls">
+                        <div class="upload-status">
+                            <span id="uploadCount">已上传: 0 张</span>
+                            <span class="min-requirement">(最少需要5张)</span>
+                        </div>
+                        <button class="analyze-btn" id="analyzeBtn" disabled onclick="startAnalysis()">
+                            <i class="fas fa-brain"></i> 开始AI分析
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 分析中区域 -->
+            <section class="analysis-section" id="analysis" style="display: none;">
+                <div class="analysis-card">
+                    <h2><i class="fas fa-cog fa-spin"></i> AI正在分析中...</h2>
+                    <div class="loading-animation">
+                        <div class="heart-loading">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <p class="loading-text" id="loadingText">正在分析朋友圈内容...</p>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="analysis-tip">AI正在深度分析性格特征、兴趣爱好和生活方式，请稍候...</p>
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="result-section" id="result" style="display: none;">
+                <div class="result-card">
+                    <h2><i class="fas fa-chart-line"></i> 分析结果</h2>
+                    <div class="result-content" id="resultContent">
+                        <!-- 分析结果将在这里动态生成 -->
+                    </div>
+                    <div class="result-actions">
+                        <button class="restart-btn" onclick="restartAnalysis()">
+                            <i class="fas fa-redo"></i> 重新分析
+                        </button>
+                        <button class="share-btn" onclick="shareResult()">
+                            <i class="fas fa-share"></i> 分享结果
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p><i class="fas fa-shield-alt"></i> 您的隐私受到保护，上传的图片仅用于分析，不会被存储</p>
+            <p class="disclaimer">本工具仅供娱乐参考，请理性对待分析结果</p>
+        </footer>
+    </div>
+
+    <!-- 错误提示模态框 -->
+    <div class="modal" id="errorModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3><i class="fas fa-exclamation-triangle"></i> 提示</h3>
+            <p id="errorMessage"></p>
+            <button onclick="closeModal()">确定</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
